@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop All | Angkea Ornament</title>
+  <meta name="description" content="Browse bracelets, necklaces, earrings and rings from Angkea Ornament.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+</head>
+<body data-page="shop">
+  <a class="skip" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main">
+    <section class="banner"><div class="wrap"><h1>Shop Our Collection</h1><p>Explore timeless jewelry designed to complement every moment.</p></div></section>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding-inline:0"><li><a href="index.html">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Shop</li></ol></nav>
+      <div class="toolbar">
+        <div><h2>All Products</h2><span class="note" id="count" aria-live="polite"></span></div>
+        <div class="tools">
+          <button class="tool" id="filter-toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter <span id="filter-count"></span></button>
+          <label class="sr-only" for="sort">Sort by</label><select class="tool sort" id="sort"><option value="featured">Featured</option><option value="best">Best Selling</option><option value="newest">Newest</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="az">Alphabetically: A–Z</option></select>
+          <button class="tool" id="density" aria-pressed="false" aria-label="Show larger products"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/></svg></button>
+        </div>
+      </div>
+      <div class="chips" id="chips" hidden></div>
+      <div class="shop-layout">
+        <aside class="sidebar" aria-label="Product filters"><form class="filters" id="filters" novalidate></form></aside>
+        <div>
+          <ul class="product-grid" id="grid"></ul>
+          <div class="empty" id="no-results" hidden><p>No pieces match these filters.</p><button class="btn" data-clear>Clear All</button></div>
+          <div class="load-more" id="more"><p class="note" id="more-note"></p><progress aria-hidden="true"></progress><button class="btn btn--outline" id="load-more">Load more</button></div>
+        </div>
+      </div>
+    </div>
+    <section class="section--soft compact" aria-label="Shopping benefits"><div class="wrap"><div class="benefits"><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5.500L12 20 3 9.500z"/><path d="M3 9.500h18M8.500 9.500 12 20l3.500-10.500L12 4z"/></svg><h3>Carefully Selected Jewelry</h3></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m8.300 12.300 2.600 2.600 4.900-5.300"/></svg><h3>Quality-Focused Products</h3></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.500h8M8 12.500h5"/></svg><h3>Customer Support</h3></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="1.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><h3>Secure Shopping Experience</h3></div></div></div></section>
+  </main>
+  <div data-footer></div>
+  <dialog class="drawer" id="filter-drawer" aria-labelledby="filter-title">
+    <div class="drawer-head"><h2 id="filter-title">Filter</h2><button class="icon-btn" data-close aria-label="Close filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-body"></div>
+    <div class="drawer-foot"><button class="btn btn--block" data-close id="apply-filters">Show products</button><button class="text-btn" data-clear>Clear All</button></div>
+  </dialog>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>

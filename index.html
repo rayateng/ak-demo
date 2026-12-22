@@ -1,338 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Angkea Ornament Mockup</title>
-<meta name="claude:search" content="Clickable HTML5 mockup of the Angkea Ornament jewelry store: a homepage and a Shop All page. Browse, filter and sort sample products, save to a wishlist and add to a demo cart. Minimal warm-neutral luxury style with serif headings.">
-<meta name="description" content="Angkea Ornament: elegant, minimalist jewelry. Beauty in every detail.">
-<meta property="og:title" content="Angkea Ornament | Beauty in Every Detail">
-<meta property="og:description" content="Modern, minimalist jewelry for every day.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-<style>
-:root{--green:#3D5A2F;--dgreen:#293F22;--lgreen:#E9EEE6;--soft:#F5F7F4;--bg:#fff;--bg2:var(--soft);--ink:#292929;--mute:#777;--white:#fff;--line:#E5E8E3;--r:4px;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans);overflow-x:hidden}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}h1,h2{color:var(--green)}a:hover{color:var(--green)}.btn.dark:hover{color:#fff}
-h2{font-size:clamp(30px,4vw,46px)}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
-svg.art{display:block;width:100%;height:100%}
-:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.wrap{max-width:1360px;margin:auto;padding:0 clamp(16px,4vw,48px)}
-.sec{padding:clamp(56px,8vw,112px) 0}
-.head{text-align:center;margin-bottom:40px}.head p{color:var(--mute);margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border:1px solid var(--green);color:var(--green);border-radius:var(--r);font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
-.btn.dark{background:var(--green);color:#fff}.btn.dark:hover{background:var(--dgreen);border-color:var(--dgreen)}.btn.line:hover:not(:disabled){background:var(--dgreen);border-color:var(--dgreen);color:#fff}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.center{text-align:center;margin-top:40px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angkea Ornament | Beauty in Every Detail</title>
+  <meta name="description" content="Natural stone, pearl and minimalist jewelry from Angkea Ornament.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/homepage.css">
 </head>
-<body>
-<style>
-.ann{background:var(--lgreen);font-size:12px;letter-spacing:.05em;text-align:center;padding:8px 48px;position:relative}
-.ann button{position:absolute;right:8px;top:50%;translate:0 -50%;width:32px;height:32px;font-size:18px}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:12px}
-.logo{color:var(--green);font:600 21px/1 var(--serif);letter-spacing:.16em;white-space:nowrap}
-.logo small{display:block;font:500 9px var(--sans);letter-spacing:.5em;margin-top:5px}
-nav.main{display:flex;gap:32px}
-nav.main a{font-size:14px;padding:6px 0;background:linear-gradient(var(--green),var(--green)) left bottom/0 1.5px no-repeat;transition:background-size .3s}
-nav.main a:hover,nav.main a[aria-current]{background-size:100% 1.5px;color:var(--green);font-weight:500}
-.icons{justify-self:end;display:flex}
-.ic{width:44px;height:44px;display:grid;place-items:center;position:relative}
-.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4}
-.count{position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--green);color:#fff;font-size:10px;line-height:17px;text-align:center}
-.count:empty{display:none}
-#burger{display:none}
-@media(max-width:1023px){nav.main{display:none}#burger{display:grid}.bar{grid-template-columns:44px 1fr auto;height:64px}.logo{justify-self:center}}
-@media(max-width:560px){#acct,#wishBtn.hd{display:none}.logo{font-size:17px}.bar{gap:4px}}
-</style>
-<div class="ann" id="ann">Complimentary Shipping on Orders Over $50 | Discover Your Everyday Elegance<button aria-label="Dismiss announcement" data-act="dismiss">×</button></div>
-<header><div class="wrap bar">
-<button class="ic" id="burger" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<a class="logo" href="#home" aria-label="Angkea Ornament home">ANGKEA<small>ORNAMENT</small></a>
-<nav class="main" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#shop" data-nav="shop">Shop</a><a href="#collections">Collections</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="icons">
-<button class="ic" data-act="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-<button class="ic" id="acct" data-act="info" data-k="Account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg></button>
-<button class="ic hd" id="wishBtn" data-act="wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 14.8 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.500 2C20.5 14.8 12 20 12 20z"/></svg><span class="count" id="wn"></span></button>
-<button class="ic" data-act="cart" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="count" id="cn"></span></button>
-</div></div></header>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture>
+        <source media="(max-width:767px)" srcset="assets/images/banners/hero-mobile.jpg">
+        <img src="assets/images/banners/hero.jpg" alt="Green aventurine bracelet and pearl necklace arranged on stone and white plinths with leaves" width="2200" height="1240" fetchpriority="high">
+      </picture>
+      <div class="hero-copy"><div class="wrap"><div class="inner">
+        <h1 id="hero-title">Beauty in Every Detail.</h1>
+        <p>Discover thoughtfully selected jewelry that celebrates natural beauty, timeless elegance, and your personal style.</p>
+        <div class="hero-actions"><a class="btn" href="shop.html">Shop Collection</a><a class="btn btn--outline" href="#story">Discover Our Story</a></div>
+      </div></div></div>
+    </section>
 
-<main>
-<div id="home">
-<style>
-.hero{display:grid;grid-template-columns:1fr 1.1fr;background:var(--bg2);min-height:min(76vh,720px)}
-.hero .txt{align-self:center;padding:56px clamp(24px,6vw,96px);animation:rise .9s ease both}
-.hero h1{font-size:clamp(46px,6.4vw,92px);max-width:10ch}
-.hero p{max-width:38ch;margin:24px 0 32px;color:var(--ink);font-size:17px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.media{position:relative;overflow:hidden;background:#E9EEE6}
-.hero .media svg{position:absolute;inset:0}
-.ph{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.85);font-size:11px;padding:3px 8px;border-radius:var(--r);color:var(--mute)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.cat .im{aspect-ratio:3/4;overflow:hidden;border-radius:var(--r)}.cat svg{transition:transform .6s}.cat:hover svg{transform:scale(1.07)}
-.cat h3{font-size:23px;margin-top:12px;text-align:center}
-.story{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
-.story .media{min-height:520px}.story .media svg{position:absolute;inset:0}
-.story .txt{align-self:center;padding:64px clamp(24px,7vw,110px)}.story p{margin:20px 0 32px;color:var(--ink);max-width:42ch}
-.ben{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-block:1px solid var(--line);padding:44px 0;text-align:center}
-.ben svg{width:34px;height:34px;fill:none;stroke:var(--green);stroke-width:1.3}.ben h3{font-size:22px;margin:10px 0 4px}.ben p{color:var(--mute);font-size:14px}
-.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.ig a{aspect-ratio:1;position:relative;overflow:hidden;border-radius:var(--r)}
-.ig a span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(41,63,34,.45);opacity:0;transition:.3s}.ig a:hover span,.ig a:focus-visible span{opacity:1}
-.ig span svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.4}
-.news{background:var(--soft);text-align:center}
-.news form{display:flex;gap:10px;max-width:520px;margin:28px auto 0;flex-wrap:wrap}
-.news input{flex:1;min-width:220px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-.news input[aria-invalid="true"]{border-color:#9b3d32}
-#nmsg{min-height:24px;margin-top:10px;font-size:14px}
-@media(max-width:1023px){.cats{grid-template-columns:repeat(3,1fr)}.ig{grid-template-columns:repeat(3,1fr)}.ben{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:767px){.hero,.story{grid-template-columns:1fr}.hero .media{order:-1;aspect-ratio:4/3}.hero .txt{padding-block:40px}.story .media{min-height:0;aspect-ratio:1}.cats{grid-template-columns:repeat(2,1fr);gap:12px}.cats .cat:last-child{grid-column:1/-1}.cats .cat:last-child .im{aspect-ratio:16/9}.news .btn{width:100%}}
-</style>
-<section class="hero">
-<div class="txt"><h1>Beauty in Every Detail.</h1><p>Discover jewelry that reflects your personality and makes every moment special.</p><div class="cta"><a class="btn dark" href="#shop">Shop Collection</a><a class="btn line" href="#about">Discover Our Story</a></div></div>
-<div class="media" data-art="hero" role="img" aria-label="Pearl necklace and stone bracelets styled on a warm arch"></div>
-</section>
-<section class="sec wrap" id="collections"><div class="head"><h2>Explore Our Collections</h2><p>Find the perfect piece to complement your style.</p></div><div class="cats" id="cats"></div></section>
-<section class="wrap" style="padding-bottom:96px"><div class="head"><h2>New Arrivals</h2><p>Timeless pieces for your everyday style.</p></div><div class="grid four" id="newGrid"></div><div class="center"><a class="btn line" href="#shop">View All Products</a></div></section>
-<section class="story" id="about"><div class="media" data-art="story" role="img" aria-label="Stacked bracelets on a linen roll"></div><div class="txt"><h2>Jewelry That Tells Your Story.</h2><p>Every piece is selected to complement your personal style, from everyday essentials to meaningful gifts.</p><button class="btn line" data-act="info" data-k="Our Story">Discover Our Story</button></div></section>
-<section class="sec wrap"><div class="head"><h2>Best Sellers</h2><p>Loved by our customers.</p></div><div class="grid four" id="bestGrid"></div><div class="center"><a class="btn line" href="#shop?sort=best">Explore Best Sellers</a></div></section>
-<section class="wrap" aria-label="Why shop with Angkea"><h2 class="head">Why Shop With Angkea</h2><div class="ben" id="ben1"></div></section>
-<section class="sec wrap"><div class="head"><h2>Follow Our Journey</h2><p><a href="https://www.instagram.com/angkeaornament" target="_blank" rel="noopener">@angkeaornament</a></p></div><div class="ig" id="ig"></div></section>
-<section class="news sec"><div class="wrap"><h2>A Little Elegance in Your Inbox.</h2><p style="margin-top:10px">Subscribe for new arrivals, exclusive offers, and jewelry inspiration.</p>
-<form id="nform" novalidate><input id="email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email"><button class="btn dark">Subscribe</button></form><p id="nmsg" role="status"></p></div></section>
-</div>
+    <section class="section" id="collections" aria-labelledby="cat-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="cat-title">Explore Our Collections</h2><p>Find the pieces that express your unique style.</p></div></div>
+      <div class="categories">
+        <a class="category" href="shop.html?category=Bracelets">
+          <figure><img src="assets/images/categories/bracelets.jpg" alt="Teal and purple stone bead bracelets stacked on pale stone" width="800" height="1000" loading="lazy"></figure>
+          <div class="category-label"><h3>Bracelets</h3><span>Shop Now<span class="sr-only">: Bracelets</span></span></div>
+        </a>
+        <a class="category" href="shop.html?category=Necklaces">
+          <figure><img src="assets/images/categories/necklaces.jpg" alt="Green stone pendant necklace on a round white plinth" width="800" height="1000" loading="lazy"></figure>
+          <div class="category-label"><h3>Necklaces</h3><span>Shop Now<span class="sr-only">: Necklaces</span></span></div>
+        </a>
+        <a class="category" href="shop.html?category=Earrings">
+          <figure><img src="assets/images/categories/earrings.jpg" alt="Pair of pearl drop earrings on a stone block" width="800" height="1000" loading="lazy"></figure>
+          <div class="category-label"><h3>Earrings</h3><span>Shop Now<span class="sr-only">: Earrings</span></span></div>
+        </a>
+        <a class="category" href="shop.html?category=Rings">
+          <figure><img src="assets/images/categories/rings.jpg" alt="Green stone ring and a steel band on round plinths" width="800" height="1000" loading="lazy"></figure>
+          <div class="category-label"><h3>Rings</h3><span>Shop Now<span class="sr-only">: Rings</span></span></div>
+        </a>
+      </div>
+    </div></section>
 
-<div id="shop" hidden>
-<style>
-.banner{position:relative;height:clamp(170px,24vw,260px);background:var(--bg2);overflow:hidden;display:flex;align-items:center}
-.banner .media{position:absolute;inset:0 0 0 50%}.banner .media svg{position:absolute;inset:0}
-.banner .wrap{width:100%;position:relative}.banner h1{font-size:clamp(32px,4.6vw,60px);max-width:50%}.banner p{max-width:45%;color:var(--ink);margin-top:8px}
-.crumb{font-size:13px;color:var(--mute);padding:20px 0 8px}
-.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-block:1px solid var(--line);padding:12px 0;margin-top:20px}
-.tools select{width:100%;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:0 10px;max-width:100%}
-#fbtn{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
-.chip{border:1px solid var(--green);background:var(--lgreen);color:var(--dgreen);border-radius:30px;padding:6px 14px;font-size:13px}.clear{text-decoration:underline;font-size:13px;padding:6px}
-.layout{display:grid;grid-template-columns:210px 1fr;gap:36px;padding-bottom:40px}
-fieldset{border:0;border-bottom:1px solid var(--line);padding:14px 0}legend{font:600 19px var(--serif);float:left;width:100%}
-fieldset label{display:flex;gap:10px;align-items:center;min-height:34px;clear:both;cursor:pointer;font-size:14px}
-fieldset input{width:16px;height:16px;accent-color:var(--green)}fieldset label i{font-style:normal;margin-left:auto;color:var(--mute);font-size:12px}
-.pages{display:flex;justify-content:center;gap:6px;margin-top:44px}.pages button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px}.pages [aria-current]{background:var(--green);border-color:var(--green);color:#fff}.pages button:disabled{opacity:.35}
-.empty{grid-column:1/-1;text-align:center;padding:64px 16px}
-.gift{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:var(--r);overflow:hidden;margin:32px auto 56px;max-width:900px}
-.gift .media{min-height:250px}.gift .media svg{position:absolute;inset:0}.gift div:last-child{align-self:center;padding:32px;text-align:center}.gift h2{font-size:32px;margin-bottom:20px}
-@media(max-width:1023px){.layout{grid-template-columns:1fr}#side{display:none}#fbtn{display:inline-flex}}
-@media(max-width:480px){.tools label{flex:1 0 100%}.gift h2{font-size:28px}}
-@media(max-width:767px){.banner .media{left:62%}.banner h1{max-width:60%}.banner p{max-width:58%;font-size:13px}.gift{grid-template-columns:1fr}.gift .media{min-height:200px}}
-</style>
-<section class="banner"><div class="media" data-art="banner" aria-hidden="true"></div><div class="wrap"><h1>Shop Our Collection</h1><p>Find the perfect piece for every moment.</p></div></section>
-<div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a> &gt; Shop</nav>
-<h2>All Products</h2><p style="color:var(--mute)">Explore our collection of thoughtfully selected jewelry.</p>
-<div class="tools"><button class="btn line" id="fbtn" data-act="filters">Filter</button><span id="total" role="status"></span><label><span hidden>Sort</span><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="best">Best Selling</option><option value="new">Newest</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Alphabetically: A–Z</option></select></label></div>
-<div class="chips" id="chips"></div>
-<div class="layout"><aside id="side" aria-label="Filters"></aside><div><div class="grid" id="shopGrid"></div><div class="pages" id="pages"></div></div></div>
-<section class="gift"><div class="media" data-art="gift" role="img" aria-label="Gift box with ribbon"></div><div><h2>A Perfect Gift for Someone Special.</h2><button class="btn dark" data-act="gifts">Shop Gift Ideas</button></div></section>
-<div class="ben" id="ben2" style="margin-bottom:64px"></div>
-</div></div>
-</main>
+    <section class="section section--soft" aria-labelledby="new-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="new-title">New Arrivals</h2><p>Discover the latest additions to our jewelry collection.</p></div><a href="shop.html?type=New+Arrivals&amp;sort=newest">View all new arrivals</a></div>
+      <ul class="product-grid" data-products="blue-harmony-bracelet,purple-dream-bracelet,green-aventurine-bracelet,natural-pearl-necklace"></ul>
+    </div></section>
 
-<style>
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}
-@media(max-width:1199px){#shopGrid,.four{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1024px){.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:767px){.grid,#shopGrid,.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}}
-.card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .3s}.card:hover{box-shadow:0 8px 24px rgba(41,63,34,.09)}.card h3,.card .price,.card .sw{padding-inline:12px}.card .quick{margin:8px 12px 12px;width:auto}
-.pic{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
-.pic>button.open{position:absolute;inset:0;width:100%}.pic .v{position:absolute;inset:0;transition:opacity .45s}.pic .v2{opacity:0}
-@media(hover:hover){.pic:hover .v2{opacity:1}}
-.badge{position:absolute;left:10px;top:10px;background:#fff;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:var(--r);pointer-events:none}
-.badge.New{background:var(--lgreen);color:var(--dgreen)}.badge.Sale{background:var(--green);color:#fff}.badge.Sold{background:var(--ink);color:#fff}
-.heart{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
-.heart svg{width:19px;fill:none;stroke:var(--green);stroke-width:1.5}.heart[aria-pressed="true"] svg{fill:var(--green)}
-.name{text-align:left;font-size:14px;margin-top:12px;line-height:1.4;min-height:2.8em}
-.price{font-weight:500}.price s{color:var(--mute);font-weight:400;margin-left:8px}
-.sw{display:flex;gap:4px;height:28px;align-items:center}.sw button{width:24px;height:24px;border-radius:50%;border:1px solid transparent;display:grid;place-items:center}.sw button[aria-pressed="true"]{border-color:var(--green)}.sw span{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.quick{margin-top:8px;width:100%;min-height:44px;padding:0 8px;font-size:12px}
-footer{background:var(--green);color:#fff;padding:64px 0 24px}
-.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}footer h3{font-size:21px;margin-bottom:10px}
-footer a,footer .fcols button{display:block;color:#E9EEE6;padding:4px 0;font-size:14px;text-align:left}footer a:hover{color:#fff;text-decoration:underline}
-.fbot{border-top:1px solid #6b8260;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:13px;color:#E9EEE6}
-.fbot button{color:inherit;margin-right:14px}.pay span{border:1px dashed #E9EEE6;border-radius:var(--r);padding:3px 10px}
-@media(max-width:767px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
-dialog{border:0;background:var(--bg);color:var(--ink);padding:0}
-dialog::backdrop{background:rgba(41,41,41,.45)}
-dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%)}
-dialog.drawer.left{margin:0 auto 0 0;width:min(330px,88%)}
-dialog.box{margin:auto;width:min(760px,calc(100% - 24px));border-radius:var(--r)}
-dialog.top{margin:0;width:100%;max-width:100%;max-height:85%}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}.dh h2{font-size:28px}.dh button{width:44px;height:44px;font-size:24px}
-.db{padding:20px}
-.line-item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.line-item .th{height:90px;border-radius:var(--r);overflow:hidden}
-.qty button{width:32px;height:32px;border:1px solid var(--line);border-radius:var(--r)}.qty b{display:inline-block;width:30px;text-align:center}
-.menu a,.menu button{display:block;font:500 28px var(--serif);padding:10px 0}
-#q{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:20px}
-#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}#results button{text-align:left;font-size:13px}#results .th{aspect-ratio:1;margin-bottom:6px}
-.pv{display:grid;grid-template-columns:1fr 1fr}.pv .th{aspect-ratio:4/5}.pv .db p{margin:12px 0;color:var(--mute)}
-@media(max-width:600px){.pv{grid-template-columns:1fr}.pv .th{aspect-ratio:1}}
-#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--dgreen);color:#fff;padding:12px 20px;border-radius:var(--r);font-size:14px;width:max-content;max-width:calc(100% - 32px);z-index:50;opacity:0;pointer-events:none;transition:.3s}#toast.on{opacity:1}
-</style>
-<style>footer .logo,footer h3{color:#fff}</style>
-<footer id="contact"><div class="wrap"><div class="fcols">
-<div><p class="logo">ANGKEA<small>ORNAMENT</small></p><p style="margin-top:16px;font:italic 20px var(--serif)">Beauty in Every Detail.</p></div>
-<div><h3>Shop</h3><a href="#shop?category=Bracelets">Bracelets</a><a href="#shop?category=Necklaces">Necklaces</a><a href="#shop?category=Earrings">Earrings</a><a href="#shop?category=Rings">Rings</a><a href="#shop">All Products</a></div>
-<div><h3>Customer Care</h3><button data-act="info" data-k="Contact Us">Contact Us</button><button data-act="info" data-k="FAQs">FAQs</button><button data-act="info" data-k="Shipping & Returns">Shipping &amp; Returns</button><button data-act="info" data-k="Privacy Policy">Privacy Policy</button><button data-act="info" data-k="Terms & Conditions">Terms &amp; Conditions</button></div>
-<div><h3>Follow Us</h3><button data-act="info" data-k="Facebook">Facebook</button><a href="https://www.instagram.com/angkeaornament" target="_blank" rel="noopener">Instagram</a><button data-act="info" data-k="TikTok">TikTok</button></div></div>
-<div class="fbot"><span>Copyright © 2026 Angkea Ornament. Mockup with sample products.</span><span class="pay"><span>Supported payment logos: to confirm</span></span><span><button data-act="info" data-k="Privacy Policy">Privacy Policy</button><button data-act="info" data-k="Terms of Service">Terms of Service</button></span></div></div></footer>
+    <section class="story" id="story" aria-labelledby="story-title">
+      <img src="assets/images/lifestyle/story.jpg" alt="Blue, mixed and green stone bracelets on stone blocks in soft daylight" width="1100" height="1300" loading="lazy">
+      <div class="story-copy">
+        <h2 id="story-title">Jewelry That Tells Your Story</h2>
+        <p>At Angkea Ornament, we believe every detail matters. Our jewelry brings together natural beauty, thoughtful design, and timeless elegance to complement your everyday moments.</p>
+        <a class="btn" href="shop.html">Discover Angkea</a>
+      </div>
+    </section>
 
-<dialog id="dlg" aria-labelledby="dtitle"></dialog>
-<div id="toast" role="status"></div>
+    <section class="section" aria-labelledby="best-title"><div class="wrap">
+      <div class="section-head"><h2 id="best-title">Our Best Sellers</h2><a href="shop.html?type=Best+Sellers&amp;sort=best">View all best sellers</a></div>
+      <ul class="product-grid" data-products="black-onyx-bracelet,pearl-drop-earrings,minimalist-necklace,steel-band-ring"></ul>
+    </div></section>
 
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-/* ---------- illustrations (stand-ins for product photography) ---------- */
-const TONE={Blue:'#4f6f96',Purple:'#83659a',Green:'#6f8f6a',White:'#eceeea',Black:'#35302d','Multi-color':'#a85f7c',Gold:'#c5a477',Silver:'#b9bcc0'};
-let uid=0;
-function stone(x,y,r,c){const i='g'+(++uid);return `<defs><radialGradient id="${i}" cx=".35" cy=".3" r=".8"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs><circle cx="${x+3}" cy="${y+5}" r="${r}" fill="#293F22" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${i})"/>`}
-function beads(cx,cy,rx,ry,n,cols){let s='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2;s+=stone(cx+rx*Math.cos(a),cy+ry*Math.sin(a),Math.PI*(rx+ry)/n*.98,cols[k%cols.length])}return s}
-function piece(type,c){const g=c===TONE.Gold?TONE.Gold:TONE.Silver,m=g;
- if(type==='bracelet')return beads(200,255,108,84,26,c==='mix'?[TONE.Blue,TONE.Green,TONE.White,TONE.Purple,'#a85f7c']:[c]);
- if(type==='pearls'){let s='';for(let k=0;k<=30;k++){const t=k/30;s+=stone(70+260*t,90+4*t*(1-t)*250,10,TONE.White)}return s}
- if(type==='pendant'||type==='heart'||type==='infinity'){let s=`<path d="M80 40Q105 270 200 280Q295 270 320 40" fill="none" stroke="${m}" stroke-width="3" stroke-dasharray="5 2"/>`;
-  if(type==='heart')s+=`<path d="M200 345c-50-32-52-72-22-72 14 0 22 14 22 14s8-14 22-14c30 0 28 40-22 72z" fill="${m}"/>`;
-  else if(type==='infinity')s+=`<path d="M200 285c25-30 62-24 62 0s-37 30-62 0c-25-30-62-24-62 0s37 30 62 0z" fill="none" stroke="${g}" stroke-width="7"/>`;
-  else s+=`<path d="M200 275q42 58 0 88q-42-30 0-88z" fill="${c}"/><path d="M194 296q-18 30-2 50" stroke="#fff" stroke-width="5" fill="none" opacity=".5"/>`;return s}
- if(type==='earrings')return [135,265].map(x=>`<path d="M${x} 210v-45a17 17 0 0 1 34 0" fill="none" stroke="${g}" stroke-width="4"/>`+stone(x,222,13,g)+stone(x,268,32,c)).join('');
- if(type==='ring')return `<ellipse cx="205" cy="285" rx="88" ry="96" fill="none" stroke="#293F22" stroke-width="18" opacity=".12"/><ellipse cx="200" cy="278" rx="88" ry="96" fill="none" stroke="${g}" stroke-width="17"/><ellipse cx="197" cy="275" rx="88" ry="96" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>`+(c===g?'':stone(200,178,32,c));
- if(type==='pouch')return `<path d="M105 215q95-35 190 0l18 135q-113 38-226 0z" fill="#3D5A2F"/><path d="M122 208q78 30 156 0l-22-62q-56 26-112 0z" fill="#293F22"/><path d="M118 214q82 34 164 0" stroke="#FFFFFF" stroke-width="6" fill="none"/>`;
- if(type==='pin')return `<path d="M95 340L290 150" stroke="${g}" stroke-width="10" stroke-linecap="round"/>`+[0,1,2,3].map(k=>stone(290-k*27,150+k*26,20-k*2,TONE.White)).join('');
- if(type==='gift')return `<path d="M95 210h210v150H95z" fill="#E9EEE6" stroke="#3D5A2F" stroke-width="2"/><path d="M82 172h236v42H82z" fill="#FFFFFF" stroke="#3D5A2F" stroke-width="2"/><path d="M186 172h28v188h-28z" fill="#3D5A2F"/><path d="M200 172c-70-70-100 5 0 0c70-70 100 5 0 0" fill="none" stroke="#3D5A2F" stroke-width="11"/>`;
- return ''}
-const svg=(body,vb='0 0 400 500',label='')=>`<svg class="art" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${body}</svg>`;
-function shot(p,c,v){const bg=v?'#E9EEE6':'#F5F7F4';return svg(`<rect width="400" height="500" fill="${bg}"/><path d="${v?'M0 390L400 300V500H0z':'M60 500V220a140 140 0 0 1 280 0V500z'}" fill="#FFFFFF" opacity="${v?.65:.8}"/><g ${v?'transform="translate(200 260) rotate(-14) scale(1.4) translate(-200 -260)"':''}>${piece(p.t,TONE[c]||c)}</g>`,'0 0 400 500',p.n+(v?', close view':''))}
-const scene=k=>({
- hero:svg(`<rect width="800" height="700" fill="#E9EEE6"/><path d="M170 700V310a230 230 0 0 1 460 0V700z" fill="#FFFFFF"/><ellipse cx="400" cy="585" rx="260" ry="48" fill="#cdd8c8"/><path d="M140 585v115h520V585c0 64-520 64-520 0z" fill="#3D5A2F"/><g transform="translate(140 80) scale(1.3)">${piece('pearls')}</g><g transform="translate(120 380) scale(.75)">${piece('bracelet',TONE.Purple)}</g><g transform="translate(390 420) scale(.65)">${piece('bracelet',TONE.Green)}</g>`,'0 0 800 700'),
- story:svg(`<rect width="600" height="600" fill="#E9EEE6"/><rect x="-40" y="250" width="680" height="130" rx="65" fill="#FFFFFF"/>`+[[90,TONE.Green],[215,TONE.White],[340,TONE.Purple],[460,TONE.Black]].map(([x,c])=>beads(x,315,36,92,22,[c])).join(''),'0 0 600 600'),
- banner:svg(`<rect width="600" height="260" fill="#E9EEE6"/><circle cx="330" cy="200" r="170" fill="#FFFFFF"/><g transform="translate(170 -20) scale(.65)">${piece('pearls')}</g>`,'0 0 600 260'),
- gift:svg(`<rect width="400" height="400" fill="#E9EEE6"/><ellipse cx="200" cy="362" rx="150" ry="16" fill="#293F22" opacity=".15"/>${piece('gift')}`,'0 60 400 340')
-}[k]+(k==='banner'?'':'<span class="ph">Illustration · photo goes here</span>'));
-/* ---------- sample data: replace with the product API ---------- */
-const P=[
-['bh','Natural Stone Bracelet Blue Harmony',20.99,'Bracelets','Natural Stone',['Blue','Green','Black'],'bracelet',{isNew:1,best:9}],
-['pd','Natural Stone Bracelet Purple Dream',20.99,'Bracelets','Natural Stone',['Purple','Blue'],'bracelet',{isNew:1,best:7}],
-['bo','Black Onyx Bracelet',19.99,'Bracelets','Natural Stone',['Black'],'bracelet',{best:8}],
-['ga','Green Aventurine Bracelet',20.99,'Bracelets','Natural Stone',['Green'],'bracelet',{sold:1}],
-['pe','Pearl Bracelet Elegant',29.99,'Bracelets','Pearl',['White'],'bracelet',{was:36.99,best:10}],
-['an','Amethyst Necklace',34.99,'Necklaces','Natural Stone',['Purple'],'pendant',{}],
-['gi','Gold Infinity Necklace',32.99,'Necklaces','Gold',['Gold'],'infinity',{best:6,gift:1}],
-['sh','Silver Heart Necklace',29.99,'Necklaces','Silver',['Silver'],'heart',{was:37.99,gift:1}],
-['fe','Freshwater Pearl Earrings',24.99,'Earrings','Pearl',['White'],'earrings',{best:5,gift:1}],
-['gr','Gemstone Ring',28.99,'Rings','Natural Stone',['Blue','Purple','Green'],'ring',{}],
-['bm','Beaded Bracelet Mix',20.99,'Bracelets','Natural Stone',['Multi-color'],'bracelet',{c:'mix'}],
-['mr','Minimal Ring Gold',22.99,'Rings','Gold',['Gold'],'ring',{}],
-['ep','Elegant Pearl Necklace',34.99,'Necklaces','Pearl',['White'],'pearls',{isNew:1,gift:1}],
-['pc','Pearl Bracelet Classic',29.99,'Bracelets','Pearl',['White'],'bracelet',{isNew:1}],
-['tp','Jewelry Travel Pouch',14.99,'Accessories','',[],'pouch',{}],
-['hp','Pearl Hair Pin',12.99,'Accessories','Pearl',['White'],'pin',{}],
-['gs','Pearl Gift Set',54.00,'Accessories','Pearl',['White'],'gift',{gift:1}]
-].map(([id,n,price,cat,mat,colors,t,x],i)=>({id,n,price,cat,mat,colors,t,i,...x}));
-const byId=id=>P.find(p=>p.id===id),money=v=>'$'+v.toFixed(2);
-const art=(p,c,v)=>shot(p,p.c||c||p.colors[0]||'Gold',v);
-/* ---------- state (stand-in for the existing cart and account services) ---------- */
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let cart=load('ao-cart',[]).filter(l=>byId(l.id)),wish=load('ao-wish',[]).filter(byId),picked={};
-const F={category:[],price:[],material:[],color:[],avail:[]};let sort='featured',page=1,PER=8,gifts=false;
-const HEART='<svg viewBox="0 0 24 24"><path d="M12 20S3.5 14.8 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.500 2C20.5 14.8 12 20 12 20z"/></svg>';
-function card(p){const c=picked[p.id]||p.colors[0],b=p.sold?'Sold Out':p.was?'Sale':p.isNew?'New':'';
- return `<article class="card" data-id="${p.id}"><div class="pic"><button class="open" data-act="view" aria-label="View ${p.n}"><span class="v">${art(p,c,0)}</span><span class="v v2">${art(p,c,1)}</span></button>${b?`<span class="badge ${b.split(' ')[0]}">${b}</span>`:''}<button class="heart" data-act="wish" aria-pressed="${wish.includes(p.id)}" aria-label="Wishlist ${p.n}">${HEART}</button></div>
- <h3 style="font:400 14px var(--sans)"><button class="name" data-act="view">${p.n}</button></h3><p class="price">${money(p.price)}${p.was?`<s>${money(p.was)}</s>`:''}</p>${swatches(p)}<button class="btn line quick" data-act="add" ${p.sold?'disabled':''}>${p.sold?'Sold Out':'Quick Add'}</button></article>`}
-function swatches(p){return `<div class="sw">${p.colors.length>1?p.colors.map(c=>`<button data-act="color" data-c="${c}" aria-label="${c}" aria-pressed="${c===(picked[p.id]||p.colors[0])}"><span style="background:${TONE[c]}"></span></button>`).join(''):''}</div>`}
-/* ---------- filtering ---------- */
-const GROUPS=[['category','Category',['Bracelets','Necklaces','Earrings','Rings','Accessories']],['price','Price',['Under $25','$25–$50','$50+']],['material','Material',['Natural Stone','Pearl','Silver','Gold']],['color','Color',['Blue','Purple','Green','White','Black','Multi-color']],['avail','More',['In stock','New Arrivals','On Sale']]];
-const test={category:(p,v)=>p.cat===v,price:(p,v)=>v==='Under $25'?p.price<25:v==='$50+'?p.price>50:p.price>=25&&p.price<=50,material:(p,v)=>p.mat===v,color:(p,v)=>p.colors.includes(v),avail:(p,v)=>v==='In stock'?!p.sold:v==='On Sale'?!!p.was:!!p.isNew};
-const match=(p,skip)=>(!gifts||p.gift)&&Object.keys(F).every(k=>k===skip||!F[k].length||(k==='avail'?F[k].every(v=>test[k](p,v)):F[k].some(v=>test[k](p,v))));
-const SORT={featured:(a,b)=>a.i-b.i,best:(a,b)=>(b.best||0)-(a.best||0),new:(a,b)=>(b.isNew||0)-(a.isNew||0)||b.i-a.i,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,az:(a,b)=>a.n.localeCompare(b.n)};
-const filterHTML=()=>GROUPS.map(([k,t,o])=>`<fieldset><legend>${t}</legend>${k==='category'?`<label><input type="checkbox" data-f="category" value="" ${F.category.length?'':'checked'}>All Products</label>`:''}${o.map(v=>`<label><input type="checkbox" data-f="${k}" value="${v}" ${F[k].includes(v)?'checked':''}>${v}<i>${P.filter(p=>match(p,k)&&test[k](p,v)).length}</i></label>`).join('')}</fieldset>`).join('');
-function renderShop(){const list=P.filter(p=>match(p)).sort(SORT[sort]),n=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,n);
- const word=list.length===1?' product':' products';$('#total').textContent=list.length+word;$('#sort').value=sort;$('#side').innerHTML=filterHTML();
- const chips=Object.entries(F).flatMap(([k,a])=>a.map(v=>`<button class="chip" data-act="unchip" data-k="${k}" data-v="${v}" aria-label="Remove ${v}">${v} ×</button>`));if(gifts)chips.push('<button class="chip" data-act="ungift">Gift Ideas ×</button>');
- $('#chips').innerHTML=chips.join('')+(chips.length?'<button class="clear" data-act="clear">Clear all filters</button>':'');
- $('#shopGrid').innerHTML=list.length?list.slice((page-1)*PER,page*PER).map(card).join(''):'<div class="empty"><h3 style="font-size:28px">No pieces match these filters</h3><p style="margin:8px 0 20px">Try removing one, or start again.</p><button class="btn dark" data-act="clear">Clear all filters</button></div>';
- $('#pages').innerHTML=n>1?`<button data-act="page" data-p="${page-1}" ${page===1?'disabled':''}>Previous</button>${Array.from({length:n},(_,i)=>`<button data-act="page" data-p="${i+1}" ${page===i+1?'aria-current="page"':''}>${i+1}</button>`).join('')}<button data-act="page" data-p="${page+1}" ${page===n?'disabled':''}>Next</button>`:'';
- const d=$('#dfil');if(d){d.innerHTML=filterHTML();$('#dshow').textContent='Show '+list.length+word}}
-function syncURL(){const q=new URLSearchParams();for(const k in F)F[k].forEach(v=>q.append(k,v));if(sort!=='featured')q.set('sort',sort);if(page>1)q.set('page',page);if(gifts)q.set('gifts',1);try{history.replaceState(null,'','#shop'+(q.size?'?'+q:''))}catch{}}
-const changed=(keep)=>{if(!keep)page=1;renderShop();syncURL()};
-/* ---------- routing ---------- */
-function route(){const [name,qs='']=location.hash.slice(1).split('?'),shop=name==='shop';
- if($('#dlg').open)$('#dlg').close();
- $('#home').hidden=shop;$('#shop').hidden=!shop;
- $$('[data-nav]').forEach(a=>a.dataset.nav===(shop?'shop':'home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.title=shop?'Shop All Jewelry | Angkea Ornament':'Angkea Ornament | Beauty in Every Detail';
- $('meta[name=description]').content=shop?'Shop bracelets, necklaces, earrings, rings and accessories from Angkea Ornament.':'Angkea Ornament: elegant, minimalist jewelry. Beauty in every detail.';
- if(shop){const q=new URLSearchParams(qs);for(const k in F)F[k]=q.getAll(k);sort=SORT[q.get('sort')]?q.get('sort'):'featured';page=+q.get('page')||1;gifts=q.has('gifts');renderShop()}
- const el=!shop&&name&&name!=='home'&&document.getElementById(name);el?el.scrollIntoView():scrollTo({top:0,behavior:'instant'})}
-/* ---------- cart, wishlist, dialogs ---------- */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-function counts(){$('#cn').textContent=cart.reduce((s,l)=>s+l.q,0)||'';$('#wn').textContent=wish.length||'';save('ao-cart',cart);save('ao-wish',wish)}
-function add(id){const p=byId(id);if(p.sold)return;const c=picked[id]||p.colors[0]||'';const l=cart.find(l=>l.id===id&&l.c===c);l?l.q++:cart.push({id,c,q:1});counts();toast(p.n+' added to your bag')}
-function open(cls,title,body){const d=$('#dlg');d.className=cls;d.innerHTML=`<div class="dh"><h2 id="dtitle">${title}</h2><button data-act="close" aria-label="Close">×</button></div>${body}`;if(!d.open)d.showModal()}
-function cartView(){const total=cart.reduce((s,l)=>s+l.q*byId(l.id).price,0),left=50-total;
- open('drawer','Your Bag',`<div class="db">${cart.length?cart.map((l,i)=>{const p=byId(l.id);return `<div class="line-item"><div class="th">${art(p,l.c,0)}</div><div>${p.n}<br><span style="color:var(--mute)">${l.c}</span><div class="qty"><button data-act="qty" data-i="${i}" data-d="-1" aria-label="Decrease quantity">−</button><b>${l.q}</b><button data-act="qty" data-i="${i}" data-d="1" aria-label="Increase quantity">+</button></div></div><div>${money(p.price*l.q)}<br><button class="clear" data-act="rm" data-i="${i}">Remove</button></div></div>`}).join('')+`<p style="display:flex;justify-content:space-between;margin:18px 0 6px;font-weight:500"><span>Subtotal</span><span>${money(total)}</span></p><p style="font-size:13px;color:var(--mute);margin-bottom:14px">${left>0?money(left)+' away from free shipping':'You have free shipping'}</p><button class="btn dark" style="width:100%" data-act="checkout">Checkout</button><p id="co" role="status" style="font-size:13px;margin-top:10px"></p>`:'<p>Your bag is empty.</p><p style="margin-top:20px"><a class="btn dark" href="#shop" data-act="close">Start shopping</a></p>'}</div>`)}
-function productView(id){const p=byId(id),c=picked[id]||p.colors[0];
- open('box',p.n,`<div class="pv" data-id="${id}"><div class="th">${art(p,c,0)}</div><div class="db"><p class="price" style="color:var(--ink);font-size:20px">${money(p.price)}${p.was?`<s>${money(p.was)}</s>`:''}</p><p>${[p.cat,p.mat,c].filter(Boolean).join(' · ')}</p>${swatches(p)}<p>${p.sold?'This piece is sold out.':'In stock.'} Full product details will come from your product page.</p><button class="btn dark" style="width:100%" data-act="buy" ${p.sold?'disabled':''}>${p.sold?'Sold Out':'Add to Bag'}</button><button class="btn line" style="width:100%;margin-top:10px" data-act="wish" aria-pressed="${wish.includes(id)}">${wish.includes(id)?'Saved to Wishlist':'Add to Wishlist'}</button></div></div>`)}
-function wishView(){open('drawer','Wishlist',`<div class="db">${wish.length?wish.map(id=>{const p=byId(id);return `<div class="line-item" data-id="${id}"><div class="th">${art(p,picked[id],0)}</div><div><button data-act="view" style="text-align:left">${p.n}</button><br>${money(p.price)}</div><button class="clear" data-act="unwish">Remove</button></div>`}).join(''):'<p>Nothing saved yet. Tap a heart to keep a piece here.</p>'}</div>`)}
-function searchView(){open('top','Search','<div class="db wrap"><input id="q" type="search" placeholder="Search bracelets, pearls, rings…" aria-label="Search products" autofocus><div id="results"></div></div>');results('')}
-function results(q){const t=q.trim().toLowerCase(),r=P.filter(p=>(p.n+' '+p.cat+' '+p.mat+' '+p.colors).toLowerCase().includes(t)).slice(0,t?8:4);$('#results').innerHTML=r.length?r.map(p=>`<div data-id="${p.id}"><button data-act="view"><div class="th">${art(p,'',0)}</div>${p.n}<br><b>${money(p.price)}</b></button></div>`).join(''):'<p>No results. Try “pearl” or “bracelet”.</p>'}
-const ACT={
- dismiss:()=>$('#ann').hidden=true,close:()=>$('#dlg').close(),cart:cartView,wishlist:wishView,search:searchView,
- menu:()=>open('drawer left','Menu','<div class="db menu"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">About</a><a href="#contact">Contact</a><button data-act="wishlist">Wishlist</button><button data-act="info" data-k="Account">Account</button></div>'),
- info:e=>open('box',e.dataset.k,`<div class="db"><p>${e.dataset.k==='Account'?'Sign in will connect to your existing authentication.':'Placeholder: your '+e.dataset.k+' content or link goes here.'}</p></div>`),
- view:(e,id)=>productView(id),
- add:(e,id)=>add(id),
- buy:(e,id)=>{add(id);cartView()},
- color:(e,id)=>{picked[id]=e.dataset.c;if(e.closest('dialog'))productView(id);else{const a=e.closest('.card'),w=document.createElement('div');w.innerHTML=card(byId(id));const n=w.firstElementChild;a.replaceWith(n);n.querySelector(`[data-c="${e.dataset.c}"]`).focus()}},
- wish:(e,id)=>{const on=!wish.includes(id);wish=on?[...wish,id]:wish.filter(x=>x!==id);counts();$$(`.card[data-id="${id}"] .heart`).forEach(h=>h.setAttribute('aria-pressed',on));if(e.closest('dialog'))productView(id);else toast(on?'Saved to wishlist':'Removed from wishlist')},
- unwish:(e,id)=>{wish=wish.filter(x=>x!==id);counts();$$(`.card[data-id="${id}"] .heart`).forEach(h=>h.setAttribute('aria-pressed',false));wishView()},
- qty:e=>{const l=cart[e.dataset.i];l.q+=+e.dataset.d;if(l.q<1)cart.splice(e.dataset.i,1);counts();cartView()},
- rm:e=>{cart.splice(e.dataset.i,1);counts();cartView()},
- checkout:()=>$('#co').textContent='Mockup only: this will hand off to your existing checkout.',
- filters:()=>{open('drawer left','Filter',`<div class="db"><div id="dfil"></div><button class="btn dark" id="dshow" data-act="close" style="width:100%;margin-top:16px"></button><button class="btn line" data-act="clear" style="width:100%;margin-top:8px">Clear all filters</button></div>`);renderShop()},
- clear:()=>{for(const k in F)F[k]=[];gifts=false;changed()},
- unchip:e=>{F[e.dataset.k]=F[e.dataset.k].filter(v=>v!==e.dataset.v);changed()},
- ungift:()=>{gifts=false;changed()},
- gifts:()=>{for(const k in F)F[k]=[];gifts=true;changed();$('#total').scrollIntoView({block:'center'})},
- page:e=>{page=+e.dataset.p;changed(true);$('#total').scrollIntoView({block:'center'})}
-};
-addEventListener('click',ev=>{
- const link=ev.target.closest('a[href^="#"]');
- if(link){ev.preventDefault();if($('#dlg').open)$('#dlg').close();const h=link.getAttribute('href');try{history.pushState(null,'',h)}catch{location.hash=h}route();return}
- if(ev.target===$('#dlg')){$('#dlg').close();return}
- const e=ev.target.closest('[data-act]');if(e)ACT[e.dataset.act](e,e.closest('[data-id]')?.dataset.id)});
-addEventListener('change',ev=>{const t=ev.target;
- if(t.id==='sort'){sort=t.value;changed()}
- if(t.dataset.f){const k=t.dataset.f,v=t.value,inDrawer=!!t.closest('dialog');F[k]=!v?[]:t.checked?[...F[k],v]:F[k].filter(x=>x!==v);changed();document.querySelector(`${inDrawer?'#dfil':'#side'} [data-f="${k}"][value="${v}"]`)?.focus()}});
-addEventListener('input',ev=>{if(ev.target.id==='q')results(ev.target.value)});
-$('#nform').addEventListener('submit',ev=>{ev.preventDefault();const i=$('#email'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()),m=$('#nmsg');i.setAttribute('aria-invalid',!ok);m.style.color=ok?'#3f6b45':'#9b3d32';m.textContent=ok?'Thank you. This mockup shows the success state; nothing was sent.':'Please enter a valid email, like name@example.com.';if(ok)i.value='';else i.focus()});
-addEventListener('popstate',route);addEventListener('hashchange',route);
-/* ---------- static content ---------- */
-$$('[data-art]').forEach(e=>e.innerHTML=scene(e.dataset.art));
-$('#cats').innerHTML=[['Bracelets','bracelet','Blue'],['Necklaces','pearls','White'],['Earrings','earrings','White'],['Rings','ring','Purple'],['Accessories','pouch','White']].map(([n,t,c])=>`<a class="cat" href="#shop?category=${n}"><div class="im">${shot({t,n},c,0)}</div><h3>${n}</h3></a>`).join('');
-const gridIds=(sel,ids)=>$(sel).innerHTML=ids.map(i=>card(byId(i))).join('');
-gridIds('#newGrid',['bh','pd','ep','pc']);gridIds('#bestGrid',['pe','bh','bo','gi']);
-const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const I={gem:'M6 4h12l4 6-10 11L2 10zM2 10h20',box:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',van:'M2 6h12v11H2zM14 10h4l4 4v3h-8M7 17a2 2 0 1 0 0 .1M18 17a2 2 0 1 0 0 .1',chat:'M4 4h16v13H9l-5 4z',back:'M9 7L4 12l5 5M4 12h11a5 5 0 0 0 0-10',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'};
-const ben=(sel,a)=>$(sel).innerHTML=a.map(([i,t,d])=>`<div>${ic(I[i])}<h3>${t}</h3><p>${d}</p></div>`).join('');
-ben('#ben1',[['gem','Curated Designs','Thoughtfully selected jewelry.'],['box','Secure Packaging','Carefully packed with attention to detail.'],['van','Fast Delivery','Reliable delivery across Cambodia.'],['chat','Customer Support','Friendly assistance whenever you need it.']]);
-ben('#ben2',[['van','Free Shipping','On orders over $50.'],['back','Easy Returns','Return terms to be confirmed.'],['lock','Secure Payment','Protected checkout.'],['chat','Customer Support','Friendly assistance whenever you need it.']]);
-$('#ig').innerHTML=[['bracelet','Green'],['earrings','White'],['pendant','Purple'],['ring','Blue'],['pearls','White'],['bracelet','Black']].map(([t,c],i)=>`<a href="https://www.instagram.com/angkeaornament" target="_blank" rel="noopener" aria-label="Open Angkea Ornament on Instagram">${svg(`<rect width="400" height="500" fill="${i%2?'#E9EEE6':'#F5F7F4'}"/>${piece(t,TONE[c])}`,'0 40 400 400')}<span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.500" r=".6"/></svg></span></a>`).join('');
-counts();route();
-</script>
+    <section class="section section--soft" aria-label="Why shop with Angkea"><div class="wrap"><div class="benefits"><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5.500L12 20 3 9.500z"/><path d="M3 9.500h18M8.500 9.500 12 20l3.500-10.500L12 4z"/></svg><h3>Thoughtfully Selected</h3><p>Carefully selected jewelry and materials.</p></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m8.300 12.300 2.600 2.600 4.900-5.300"/></svg><h3>Quality &amp; Detail</h3><p>Attention to quality and finishing.</p></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="1.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><h3>Secure Shopping</h3><p>A simple and secure shopping experience.</p></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.500h8M8 12.500h5"/></svg><h3>Customer Support</h3><p>Friendly support whenever you need assistance.</p></div></div></div></section>
+
+    <section class="section" aria-labelledby="ig-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="ig-title">Follow Our Journey</h2><p>Get inspired by everyday elegance.</p></div><a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener">@angkeaornament</a></div>
+      <div class="gallery">
+        <a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener" aria-label="Open @angkeaornament on Instagram"><img src="assets/images/lifestyle/gallery-1.jpg" alt="Purple and white stone bracelets beside green leaves" width="720" height="720" loading="lazy"></a>
+        <a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener" aria-label="Open @angkeaornament on Instagram"><img src="assets/images/lifestyle/gallery-2.jpg" alt="Green stone drop earrings on a pale block" width="720" height="720" loading="lazy"></a>
+        <a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener" aria-label="Open @angkeaornament on Instagram"><img src="assets/images/lifestyle/gallery-3.jpg" alt="Pearl necklace encircling a black onyx bracelet" width="720" height="720" loading="lazy"></a>
+        <a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener" aria-label="Open @angkeaornament on Instagram"><img src="assets/images/lifestyle/gallery-4.jpg" alt="White and green bead bracelets on deep green" width="720" height="720" loading="lazy"></a>
+        <a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener" aria-label="Open @angkeaornament on Instagram"><img src="assets/images/lifestyle/gallery-5.jpg" alt="Steel rings on a white plinth" width="720" height="720" loading="lazy"></a>
+        <a href="https://www.instagram.com/angkeaornament/" target="_blank" rel="noopener" aria-label="Open @angkeaornament on Instagram"><img src="assets/images/lifestyle/gallery-6.jpg" alt="Teal and blue stone bracelets with a leaf sprig" width="720" height="720" loading="lazy"></a>
+      </div>
+    </div></section>
+
+    <section class="section newsletter" aria-labelledby="news-title"><div class="wrap">
+      <h2 id="news-title">Stay Inspired</h2>
+      <p>Subscribe to receive updates about new arrivals, collections, and special offers.</p>
+      <form id="newsletter-form" novalidate>
+        <div class="field-row"><label class="sr-only" for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="Your email address" aria-describedby="email-msg"><button class="btn" type="submit">Subscribe</button></div>
+        <p class="form-msg" id="email-msg" aria-live="polite"></p>
+      </form>
+    </div></section>
+  </main>
+  <div data-footer></div>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
